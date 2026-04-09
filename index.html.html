@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIPP-FI | Sistem Informasi Penjualan dan Piutang — CV. Furniture Indah</title>
+<style>
+/* ===== RESET & BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#1A3A6B;
+  --primary-light:#2356A8;
+  --primary-dark:#112447;
+  --accent:#2E7FD9;
+  --sidebar-w:240px;
+  --bg:#F4F6FA;
+  --surface:#FFFFFF;
+  --border:#DDE3EE;
+  --text:#1E2B40;
+  --text2:#5A6A82;
+  --text3:#8D9DB3;
+  --success:#1E7C45;
+  --success-bg:#EAF7EE;
+  --warning:#8A5E00;
+  --warning-bg:#FEF7E6;
+  --danger:#A32020;
+  --danger-bg:#FDEAEA;
+  --info:#0D5C9E;
+  --info-bg:#E6F0FB;
+  --radius:8px;
+  --radius-lg:12px;
+  --shadow:0 1px 4px rgba(26,58,107,0.08);
+  --shadow-lg:0 8px 32px rgba(26,58,107,0.15);
+}
+html,body{height:100%;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+
+/* ===== SCREEN MANAGER ===== */
+#screen-login{display:flex}
+#screen-app{display:none}
+
+/* ===== LOGIN SCREEN ===== */
+#screen-login{
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 55%,var(--primary-light) 100%);
+  align-items:center;justify-content:center;flex-direction:column;
+}
+.login-card{
+  background:var(--surface);border-radius:16px;padding:44px 48px;width:440px;
+  box-shadow:0 24px 64px rgba(0,0,0,0.28);
+}
+.login-brand{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.login-logo-box{
+  width:54px;height:54px;border-radius:12px;background:var(--primary);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.login-logo-box span{font-size:16px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.login-brand-text h1{font-size:18px;font-weight:800;color:var(--primary);line-height:1.2}
+.login-brand-text p{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.4}
+.login-divider{height:1px;background:var(--border);margin-bottom:24px}
+.login-label{display:block;font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.login-input{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:14px;color:var(--text);transition:border .18s;outline:none;background:#fff}
+.login-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,127,217,0.12)}
+.login-field{margin-bottom:16px}
+.login-btn{
+  width:100%;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);
+  font-size:14px;font-weight:700;letter-spacing:.3px;margin-top:6px;cursor:pointer;transition:background .18s;
+}
+.login-btn:hover{background:var(--primary-dark)}
+.login-err{color:var(--danger);font-size:12px;margin-top:10px;display:none;text-align:center;font-weight:600}
+.login-footer{margin-top:20px;text-align:center;font-size:11px;color:rgba(255,255,255,.4)}
+.login-hint{font-size:11px;color:var(--text3);margin-top:5px;text-align:center}
+
+/* ===== APP LAYOUT ===== */
+#screen-app{min-height:100vh;display:flex}
+
+/* ===== SIDEBAR ===== */
+#sidebar{
+  width:var(--sidebar-w);min-width:var(--sidebar-w);
+  background:var(--primary);color:#fff;
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;bottom:0;
+  z-index:100;overflow-y:auto
+}
+.sidebar-brand{padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.brand-mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.15);
+  font-size:13px;font-weight:800;color:#fff;margin-bottom:8px;
+}
+.brand-logo{font-size:15px;font-weight:800;letter-spacing:.3px;color:#fff;line-height:1.2}
+.brand-sub{font-size:10px;color:rgba(255,255,255,.5);margin-top:2px;letter-spacing:.2px;line-height:1.4}
+.sidebar-user{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px}
+.sidebar-user .avatar{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.sidebar-user .uname{font-size:12px;font-weight:600;color:#fff}
+.sidebar-user .urole{font-size:10px;color:rgba(255,255,255,.5)}
+.nav-section{padding:12px 0 4px 16px;font-size:10px;letter-spacing:1px;color:rgba(255,255,255,.35);text-transform:uppercase}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;
+  font-size:13px;color:rgba(255,255,255,.75);transition:all .15s;
+  border-left:3px solid transparent;
+}
+.nav-item:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-item.active{background:rgba(255,255,255,.12);color:#fff;border-left-color:rgba(255,255,255,.7);font-weight:600}
+.nav-icon{font-size:15px;width:18px;text-align:center;flex-shrink:0}
+.sidebar-footer{margin-top:auto;padding:12px 16px;border-top:1px solid rgba(255,255,255,.1)}
+.logout-btn{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.5);cursor:pointer;padding:6px 0;transition:color .15s}
+.logout-btn:hover{color:rgba(255,255,255,.85)}
+
+/* ===== MAIN AREA ===== */
+#main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:12px 24px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+}
+.topbar-title{font-size:16px;font-weight:700;color:var(--primary)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.topbar-date{font-size:12px;color:var(--text2)}
+.notif-btn{
+  position:relative;background:none;border:1px solid var(--border);
+  border-radius:var(--radius);padding:5px 10px;cursor:pointer;font-size:13px;color:var(--text2);
+}
+.notif-badge{
+  position:absolute;top:-5px;right:-5px;background:#E24B4A;color:#fff;
+  font-size:9px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+}
+.role-select{padding:5px 8px;font-size:12px;border-radius:6px;border:1px solid var(--border);color:var(--text2)}
+
+/* ===== PAGE SECTIONS ===== */
+.page{display:none;padding:24px;flex:1}
+.page.active{display:block}
+.page-title{font-size:18px;font-weight:700;color:var(--primary);margin-bottom:4px}
+.page-desc{font-size:13px;color:var(--text2);margin-bottom:20px}
+h3.section-title{font-size:14px;font-weight:700;color:var(--primary);margin-bottom:12px}
+
+/* ===== CARDS ===== */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:16px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:14px;font-weight:700;color:var(--primary)}
+
+/* ===== KPI CARDS ===== */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:16px 18px;border-top:3px solid var(--accent);
+}
+.kpi-card.k-green{border-top-color:#1E7C45}
+.kpi-card.k-orange{border-top-color:#D06000}
+.kpi-card.k-red{border-top-color:#A32020}
+.kpi-label{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.kpi-value{font-size:22px;font-weight:700;color:var(--primary);line-height:1}
+.kpi-sub{font-size:11px;color:var(--text3);margin-top:4px}
+
+/* ===== TABLES ===== */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+table th{
+  background:#F0F4FA;color:var(--primary);font-weight:700;font-size:11px;
+  text-transform:uppercase;letter-spacing:.5px;padding:9px 12px;
+  text-align:left;border-bottom:2px solid var(--border);
+}
+table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+table tr:last-child td{border-bottom:none}
+table tr:hover td{background:#F8FAFF}
+table .num{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{padding:9px 12px;font-weight:700;background:#F0F4FA;border-top:2px solid var(--border)}
+
+/* ===== BADGES ===== */
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-success{background:var(--success-bg);color:var(--success)}
+.badge-warning{background:var(--warning-bg);color:var(--warning)}
+.badge-danger{background:var(--danger-bg);color:var(--danger)}
+.badge-info{background:var(--info-bg);color:var(--info)}
+.badge-neutral{background:#F0F4FA;color:var(--text2)}
+.badge-dark{background:var(--primary);color:#fff}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;border:1px solid;transition:all .15s;white-space:nowrap}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-secondary{background:#fff;color:var(--primary);border-color:var(--border)}
+.btn-secondary:hover{background:#F0F4FA}
+.btn-success{background:#1E7C45;color:#fff;border-color:#1E7C45}
+.btn-success:hover{background:#155E34}
+.btn-danger{background:#A32020;color:#fff;border-color:#A32020}
+.btn-danger:hover{background:#7C1818}
+.btn-warning{background:#D06000;color:#fff;border-color:#D06000}
+.btn-warning:hover{background:#A34B00}
+.btn-sm{padding:4px 10px;font-size:12px}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ===== FORMS ===== */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+label{font-size:12px;font-weight:600;color:var(--text2)}
+input,select,textarea{
+  padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius);
+  font-size:13px;color:var(--text);background:#fff;transition:border .15s;font-family:inherit;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,127,217,0.1)}
+input.error{border-color:#E24B4A}
+input[readonly],input[disabled]{background:#F8FAFF;color:var(--text2)}
+.form-hint{font-size:11px;color:var(--text3)}
+.form-error{font-size:11px;color:#A32020;font-weight:600}
+textarea{resize:vertical;min-height:70px}
+
+/* ===== ALERT ===== */
+.alert{padding:10px 14px;border-radius:var(--radius);margin-bottom:10px;font-size:13px;display:flex;align-items:flex-start;gap:8px}
+.alert-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+.alert-danger{background:var(--danger-bg);border:1px solid #F09595;color:var(--danger)}
+.alert-warning{background:var(--warning-bg);border:1px solid #FAC775;color:var(--warning)}
+.alert-success{background:var(--success-bg);border:1px solid #C0DD97;color:var(--success)}
+.alert-info{background:var(--info-bg);border:1px solid #B5D4F4;color:var(--info)}
+
+/* ===== CREDIT INDICATOR ===== */
+.credit-box{background:#F0F4FA;border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.credit-item{text-align:center}
+.credit-item .ci-label{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
+.credit-item .ci-val{font-size:16px;font-weight:700;color:var(--primary);margin-top:2px}
+.credit-item .ci-val.ok{color:var(--success)}
+.credit-item .ci-val.warn{color:#D06000}
+.credit-item .ci-val.over{color:#A32020}
+.progress-bar{height:6px;background:#DDE3EE;border-radius:3px;overflow:hidden;margin-top:4px}
+.progress-fill{height:100%;border-radius:3px;background:var(--success);transition:width .3s}
+.progress-fill.warn{background:#D06000}
+.progress-fill.over{background:#A32020}
+
+/* ===== ORDER ITEMS TABLE ===== */
+.items-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}
+.items-table th{background:#F0F4FA;padding:8px 10px;text-align:left;font-weight:700;font-size:11px;color:var(--primary);text-transform:uppercase;border-bottom:2px solid var(--border)}
+.items-table td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.items-table input,.items-table select{padding:5px 8px;font-size:12px;border-radius:5px}
+
+/* ===== CHART BARS ===== */
+.bar-chart{display:flex;align-items:flex-end;gap:10px;height:160px;padding:10px 0 0}
+.bar-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.bar{background:var(--accent);border-radius:4px 4px 0 0;width:100%;min-height:4px;transition:height .4s}
+.bar-label{font-size:11px;color:var(--text2);text-align:center;line-height:1.2}
+.bar-val{font-size:10px;color:var(--primary);font-weight:700;text-align:center}
+
+/* ===== MODAL ===== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:var(--radius-lg);width:560px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-size:15px;font-weight:700;color:var(--primary)}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--text2);line-height:1}
+.modal-body{padding:20px}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+
+/* ===== STATUS STEPS ===== */
+.status-steps{display:flex;gap:0;margin-bottom:14px}
+.step{flex:1;text-align:center;padding:8px 4px;font-size:11px;border-bottom:3px solid var(--border);color:var(--text3)}
+.step.done{border-color:var(--success);color:var(--success);font-weight:700}
+.step.current{border-color:var(--accent);color:var(--accent);font-weight:700}
+
+/* ===== MISC UTILITIES ===== */
+.divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+.flex{display:flex}.gap-8{gap:8px}.gap-12{gap:12px}.gap-16{gap:16px}
+.items-center{align-items:center}.justify-between{justify-content:space-between}.flex-wrap{flex-wrap:wrap}
+.text-right{text-align:right}.text-center{text-align:center}
+.mb-4{margin-bottom:4px}.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}.mb-16{margin-bottom:16px}.mb-20{margin-bottom:20px}
+.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}
+.fw-700{font-weight:700}.text-muted{color:var(--text2)}.text-danger{color:var(--danger)}.text-success{color:var(--success)}
+.text-sm{font-size:12px}.text-xs{font-size:11px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.w-full{width:100%}
+.hidden{display:none!important}
+
+/* ===== AGING TABLE ===== */
+.aging-row-over{background:#FDEAEA}
+.aging-row-warn{background:#FEF7E6}
+.aging-curr{color:var(--success);font-weight:700}
+.aging-over{color:var(--danger);font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- ==================== LOGIN SCREEN ==================== -->
+<div id="screen-login">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-logo-box"><span>SI</span></div>
+      <div class="login-brand-text">
+        <h1>SIPP-FI</h1>
+        <p>Sistem Informasi Penjualan &amp; Piutang<br>CV. Furniture Indah</p>
+      </div>
+    </div>
+    <div class="login-divider"></div>
+    <div class="login-field">
+      <label class="login-label">Username</label>
+      <input id="inp-user" class="login-input" type="text" placeholder="Masukkan username" value="admin" autocomplete="username">
+    </div>
+    <div class="login-field">
+      <label class="login-label">Password</label>
+      <input id="inp-pass" class="login-input" type="password" placeholder="••••••••" value="admin123" autocomplete="current-password">
+    </div>
+    <div class="login-field">
+      <label class="login-label">Login sebagai</label>
+      <select id="inp-role" class="login-input">
+        <option value="akuntansi">Staf Akuntansi</option>
+        <option value="penjualan">Staf Penjualan</option>
+        <option value="gudang">Staf Gudang</option>
+        <option value="pengiriman">Staf Pengiriman</option>
+        <option value="manajer">Manajer Keuangan</option>
+        <option value="admin">Administrator</option>
+      </select>
+    </div>
+    <div id="login-err" class="login-err">⚠ Username atau password salah. Silakan coba lagi.</div>
+    <button class="login-btn" onclick="doLogin()">Masuk ke Sistem</button>
+    <div class="login-hint">Demo: username <b>admin</b> / password <b>admin123</b></div>
+  </div>
+  <div class="login-footer">SIPP-FI v2.0 &nbsp;·&nbsp; CV. Furniture Indah &nbsp;·&nbsp; Hak akses terbatas</div>
+</div>
+
+<!-- ==================== APP SCREEN ==================== -->
+<div id="screen-app">
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-mark">SI</div>
+    <div class="brand-logo">SIPP-FI</div>
+    <div class="brand-sub">CV. Furniture Indah</div>
+  </div>
+  <div class="sidebar-user">
+    <div class="avatar" id="user-avatar">SA</div>
+    <div>
+      <div class="uname" id="user-name">Sari Andini</div>
+      <div class="urole" id="user-role">Staf Akuntansi</div>
+    </div>
+  </div>
+
+  <div class="nav-section">Utama</div>
+  <div class="nav-item active" onclick="showPage('dashboard')"><span class="nav-icon">🏠</span> Dashboard</div>
+
+  <div class="nav-section">Master Data</div>
+  <div class="nav-item" onclick="showPage('pelanggan')"><span class="nav-icon">👥</span> Data Pelanggan</div>
+  <div class="nav-item" onclick="showPage('produk')"><span class="nav-icon">📦</span> Produk &amp; Stok</div>
+
+  <div class="nav-section">Penjualan</div>
+  <div class="nav-item" onclick="showPage('pesanan')"><span class="nav-icon">📝</span> Pesanan Penjualan</div>
+  <div class="nav-item" onclick="showPage('kredit')"><span class="nav-icon">⚠️</span> Persetujuan Kredit</div>
+  <div class="nav-item" onclick="showPage('faktur')"><span class="nav-icon">📋</span> Faktur Penjualan</div>
+  <div class="nav-item" onclick="showPage('pengiriman')"><span class="nav-icon">🚚</span> Surat Jalan / Kirim</div>
+
+  <div class="nav-section">Piutang</div>
+  <div class="nav-item" onclick="showPage('pembayaran')"><span class="nav-icon">💳</span> Pembayaran Piutang</div>
+  <div class="nav-item" onclick="showPage('laporan-piutang')"><span class="nav-icon">📄</span> Laporan Piutang</div>
+  <div class="nav-item" onclick="showPage('aging')"><span class="nav-icon">⏱</span> Piutang Jatuh Tempo</div>
+
+  <div class="nav-section">Statistik</div>
+  <div class="nav-item" onclick="showPage('statistik')"><span class="nav-icon">📊</span> Statistik Penjualan</div>
+
+  <div class="nav-section">Sistem</div>
+  <div class="nav-item" onclick="showPage('admin')"><span class="nav-icon">⚙️</span> Manajemen Pengguna</div>
+
+  <div class="sidebar-footer">
+    <div class="logout-btn" onclick="doLogout()">↩ &nbsp;Keluar dari Sistem</div>
+  </div>
+</aside>
+
+<!-- MAIN AREA -->
+<div id="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-title" id="page-title">Dashboard</div>
+    <div class="topbar-right">
+      <div class="topbar-date" id="current-date"></div>
+      <select class="role-select" id="role-switcher" onchange="switchRole(this.value)">
+        <option value="akuntansi">Staf Akuntansi</option>
+        <option value="penjualan">Staf Penjualan</option>
+        <option value="gudang">Staf Gudang</option>
+        <option value="pengiriman">Staf Pengiriman</option>
+        <option value="manajer">Manajer Keuangan</option>
+        <option value="admin">Administrator</option>
+      </select>
+      <button class="notif-btn" onclick="showPage('aging')">
+        🔔 Notifikasi <span class="notif-badge">4</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD ==================== -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-title">Dashboard</div>
+    <div class="page-desc">Ringkasan aktivitas penjualan dan piutang — CV. Furniture Indah</div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Penjualan (Bln Ini)</div>
+        <div class="kpi-value">Rp 348,5 Jt</div>
+        <div class="kpi-sub">📈 +12,3% vs bulan lalu</div>
+      </div>
+      <div class="kpi-card k-green">
+        <div class="kpi-label">Total Piutang Aktif</div>
+        <div class="kpi-value">Rp 456,8 Jt</div>
+        <div class="kpi-sub">300 pelanggan aktif</div>
+      </div>
+      <div class="kpi-card k-orange">
+        <div class="kpi-label">Piutang Jatuh Tempo</div>
+        <div class="kpi-value" style="color:#D06000">Rp 43,0 Jt</div>
+        <div class="kpi-sub">12 faktur — perlu tindakan</div>
+      </div>
+      <div class="kpi-card k-red">
+        <div class="kpi-label">Over Credit Limit</div>
+        <div class="kpi-value" style="color:#A32020">3 Pelanggan</div>
+        <div class="kpi-sub">Pesanan menunggu approval</div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚠️ Peringatan Credit Limit</div>
+            <button class="btn btn-secondary btn-sm" onclick="showPage('kredit')">Lihat Semua</button>
+          </div>
+          <div class="alert alert-danger"><span class="alert-icon">🚫</span><div><b>Toko Indah Makmur – Makassar</b><br><span class="text-xs">SP-2026-0041 senilai Rp 35.000.000 melebihi sisa limit Rp 8.500.000</span></div></div>
+          <div class="alert alert-warning"><span class="alert-icon">⚠️</span><div><b>UD Prima Furniture – Yogyakarta</b><br><span class="text-xs">SP-2026-0039 senilai Rp 22.000.000 melebihi sisa limit Rp 5.200.000</span></div></div>
+          <div class="alert alert-warning"><span class="alert-icon">⚠️</span><div><b>Toko Berkah Jaya – Semarang</b><br><span class="text-xs">SP-2026-0037 senilai Rp 18.500.000 melebihi sisa limit Rp 2.000.000</span></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔔 Faktur Jatuh Tempo</div>
+            <button class="btn btn-secondary btn-sm" onclick="showPage('aging')">Aging Schedule</button>
+          </div>
+          <div class="alert alert-danger"><span class="alert-icon">🔴</span><div><b>INV-2026-0021 – Toko Indah Makmur</b><br><span class="text-xs">Jatuh tempo: 28 Feb 2026 — <b>Rp 25.000.000</b> — TERLAMBAT 39 hari</span></div></div>
+          <div class="alert alert-danger"><span class="alert-icon">🔴</span><div><b>INV-2026-0018 – CV Karya Mandiri</b><br><span class="text-xs">Jatuh tempo: 5 Mar 2026 — <b>Rp 18.000.000</b> — TERLAMBAT 34 hari</span></div></div>
+          <div class="alert alert-warning"><span class="alert-icon">🟡</span><div><b>INV-2026-0035 – Toko Maju Sejahtera</b><br><span class="text-xs">Jatuh tempo: 12 Apr 2026 — <b>Rp 15.500.000</b> — 4 hari lagi</span></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 Transaksi Terbaru</div>
+          <button class="btn btn-secondary btn-sm" onclick="showPage('pesanan')">Lihat Semua</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>No. SP</th><th>Pelanggan</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>SP-2026-0043</td><td>Toko Maju Jaya</td><td class="num">Rp 29.415.000</td><td><span class="badge badge-success">Terkirim</span></td></tr>
+              <tr><td>SP-2026-0042</td><td>UD Barokah Furn.</td><td class="num">Rp 14.300.000</td><td><span class="badge badge-info">Diproses</span></td></tr>
+              <tr><td>SP-2026-0041</td><td>Toko Indah Makmur</td><td class="num">Rp 35.000.000</td><td><span class="badge badge-danger">Over Limit</span></td></tr>
+              <tr><td>SP-2026-0040</td><td>Toko Sejahtera</td><td class="num">Rp 22.715.000</td><td><span class="badge badge-success">Terkirim</span></td></tr>
+              <tr><td>SP-2026-0039</td><td>UD Prima Furniture</td><td class="num">Rp 22.000.000</td><td><span class="badge badge-warning">Over Limit</span></td></tr>
+              <tr><td>SP-2026-0038</td><td>Toko Berkah Jaya</td><td class="num">Rp 8.910.000</td><td><span class="badge badge-info">Dikirim</span></td></tr>
+              <tr><td>SP-2026-0037</td><td>CV Karya Mandiri</td><td class="num">Rp 18.500.000</td><td><span class="badge badge-warning">Over Limit</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DATA PELANGGAN ==================== -->
+  <div class="page" id="page-pelanggan">
+    <div class="page-title">Data Pelanggan</div>
+    <div class="page-desc">Kelola data master pelanggan (toko ritel) — CV. Furniture Indah</div>
+    <div class="card">
+      <div class="card-header">
+        <div class="flex gap-8 items-center flex-wrap">
+          <input type="text" placeholder="🔍 Cari nama toko / kota..." style="width:240px">
+          <select style="width:140px"><option>Semua Kota</option><option>Jakarta</option><option>Surabaya</option><option>Bandung</option><option>Semarang</option><option>Yogyakarta</option><option>Makassar</option></select>
+          <select style="width:130px"><option>Semua Status</option><option>Aktif</option><option>Tidak Aktif</option></select>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('modal-form-pelanggan','Tambah Pelanggan Baru')">+ Tambah Pelanggan</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Nama Toko</th><th>Kota</th><th>Telepon</th><th>Credit Limit</th><th>Saldo Piutang</th><th>Sisa Limit</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody>
+            <tr><td>PLG-001</td><td><b>Toko Maju Jaya</b></td><td>Surabaya</td><td>031-87654321</td><td class="num">Rp 80.000.000</td><td class="num">Rp 15.000.000</td><td class="num text-success">Rp 65.000.000</td><td><span class="badge badge-success">Aktif</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-pelanggan','Edit Pelanggan')">Edit</button></td></tr>
+            <tr><td>PLG-002</td><td><b>Toko Sejahtera</b></td><td>Bandung</td><td>022-45678901</td><td class="num">Rp 50.000.000</td><td class="num">Rp 8.500.000</td><td class="num text-success">Rp 41.500.000</td><td><span class="badge badge-success">Aktif</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-pelanggan','Edit Pelanggan')">Edit</button></td></tr>
+            <tr><td>PLG-003</td><td><b>UD Prima Furniture</b></td><td>Yogyakarta</td><td>0274-567890</td><td class="num">Rp 60.000.000</td><td class="num">Rp 54.800.000</td><td class="num" style="color:#D06000">Rp 5.200.000</td><td><span class="badge badge-success">Aktif</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-pelanggan','Edit Pelanggan')">Edit</button></td></tr>
+            <tr><td>PLG-004</td><td><b>Toko Indah Makmur</b></td><td>Makassar</td><td>0411-876543</td><td class="num">Rp 40.000.000</td><td class="num">Rp 31.500.000</td><td class="num text-danger">Rp 8.500.000</td><td><span class="badge badge-danger">Over Limit</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-pelanggan','Edit Pelanggan')">Edit</button></td></tr>
+            <tr><td>PLG-005</td><td><b>Toko Berkah Jaya</b></td><td>Semarang</td><td>024-98765432</td><td class="num">Rp 35.000.000</td><td class="num">Rp 12.000.000</td><td class="num text-success">Rp 23.000.000</td><td><span class="badge badge-success">Aktif</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-pelanggan','Edit Pelanggan')">Edit</button></td></tr>
+            <tr><td>PLG-006</td><td><b>CV Karya Mandiri</b></td><td>Jakarta</td><td>021-23456789</td><td class="num">Rp 100.000.000</td><td class="num">Rp 30.500.000</td><td class="num text-success">Rp 69.500.000</td><td><span class="badge badge-success">Aktif</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-pelanggan','Edit Pelanggan')">Edit</button></td></tr>
+            <tr><td>PLG-007</td><td><b>Toko Graha Furniture</b></td><td>Medan</td><td>061-65432198</td><td class="num">Rp 45.000.000</td><td class="num">Rp 0</td><td class="num text-success">Rp 45.000.000</td><td><span class="badge badge-success">Aktif</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-pelanggan','Edit Pelanggan')">Edit</button></td></tr>
+            <tr><td>PLG-008</td><td><b>UD Barokah Furniture</b></td><td>Solo</td><td>0271-345678</td><td class="num">Rp 30.000.000</td><td class="num">Rp 14.300.000</td><td class="num text-success">Rp 15.700.000</td><td><span class="badge badge-neutral">Tidak Aktif</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-pelanggan','Edit Pelanggan')">Edit</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRODUK & STOK ==================== -->
+  <div class="page" id="page-produk">
+    <div class="page-title">Produk &amp; Stok</div>
+    <div class="page-desc">Kelola data produk mebel perkantoran dan stok gudang</div>
+    <div class="alert alert-warning"><span class="alert-icon">⚠️</span><span><b>Peringatan Stok Rendah:</b> Meja Rapat Premium (stok: 3), Kursi Direktur Deluxe (stok: 2) — segera lakukan pemesanan ulang.</span></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="flex gap-8 items-center flex-wrap">
+          <input type="text" placeholder="🔍 Cari produk..." style="width:220px">
+          <select style="width:140px"><option>Semua Kategori</option><option>Kursi Kantor</option><option>Meja Kantor</option><option>Lemari Arsip</option><option>Sofa Kantor</option></select>
+          <select style="width:130px"><option>Semua Status</option><option>Stok Normal</option><option>Stok Rendah</option><option>Habis</option></select>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('modal-form-produk','Tambah Produk Baru')">+ Tambah Produk</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kode</th><th>Nama Produk</th><th>Kategori</th><th>Harga Jual</th><th>Stok</th><th>Min. Stok</th><th>Satuan</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody>
+            <tr><td>PRD-001</td><td><b>Kursi Direktur Model A</b></td><td>Kursi Kantor</td><td class="num">Rp 2.500.000</td><td class="num">48</td><td class="num">10</td><td>Unit</td><td><span class="badge badge-success">Normal</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-produk','Edit Produk')">Edit</button></td></tr>
+            <tr><td>PRD-002</td><td><b>Meja Kantor Kayu Jati L-Shape</b></td><td>Meja Kantor</td><td class="num">Rp 5.800.000</td><td class="num">22</td><td class="num">5</td><td>Unit</td><td><span class="badge badge-success">Normal</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-produk','Edit Produk')">Edit</button></td></tr>
+            <tr><td>PRD-003</td><td><b>Meja Rapat Premium 8 Kursi</b></td><td>Meja Kantor</td><td class="num">Rp 12.000.000</td><td class="num" style="color:#D06000;font-weight:700">3</td><td class="num">5</td><td>Unit</td><td><span class="badge badge-warning">Stok Rendah</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-produk','Edit Produk')">Edit</button></td></tr>
+            <tr><td>PRD-004</td><td><b>Kursi Direktur Deluxe</b></td><td>Kursi Kantor</td><td class="num">Rp 4.200.000</td><td class="num" style="color:#A32020;font-weight:700">2</td><td class="num">5</td><td>Unit</td><td><span class="badge badge-danger">Stok Rendah</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-produk','Edit Produk')">Edit</button></td></tr>
+            <tr><td>PRD-005</td><td><b>Lemari Arsip 4 Pintu</b></td><td>Lemari Arsip</td><td class="num">Rp 3.500.000</td><td class="num">31</td><td class="num">8</td><td>Unit</td><td><span class="badge badge-success">Normal</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-produk','Edit Produk')">Edit</button></td></tr>
+            <tr><td>PRD-006</td><td><b>Sofa Tunggu 3-Dudukan</b></td><td>Sofa Kantor</td><td class="num">Rp 6.500.000</td><td class="num">15</td><td class="num">5</td><td>Unit</td><td><span class="badge badge-success">Normal</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-produk','Edit Produk')">Edit</button></td></tr>
+            <tr><td>PRD-007</td><td><b>Meja Rapat Oval 12 Kursi</b></td><td>Meja Kantor</td><td class="num">Rp 18.500.000</td><td class="num">8</td><td class="num">3</td><td>Unit</td><td><span class="badge badge-success">Normal</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-produk','Edit Produk')">Edit</button></td></tr>
+            <tr><td>PRD-008</td><td><b>Partisi Kantor Modular</b></td><td>Aksesori</td><td class="num">Rp 850.000</td><td class="num" style="color:#A32020;font-weight:700">0</td><td class="num">20</td><td>Panel</td><td><span class="badge badge-danger">Habis</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-produk','Edit Produk')">Edit</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PESANAN PENJUALAN ==================== -->
+  <div class="page" id="page-pesanan">
+    <div class="page-title">Input Pesanan Penjualan</div>
+    <div class="page-desc">Buat pesanan penjualan kredit baru — CV. Furniture Indah</div>
+    <div class="two-col" style="align-items:start">
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Form Pesanan Baru</div>
+            <span class="badge badge-neutral">Draft</span>
+          </div>
+          <div class="form-grid mb-12">
+            <div class="form-group">
+              <label>Nomor Pesanan <span style="color:#A32020">*</span></label>
+              <input type="text" value="SP-2026-0044" readonly>
+              <span class="form-hint">Digenerate otomatis oleh sistem</span>
+            </div>
+            <div class="form-group">
+              <label>Tanggal Pesanan <span style="color:#A32020">*</span></label>
+              <input type="date" id="tgl-pesanan" value="2026-04-09">
+            </div>
+            <div class="form-group full">
+              <label>Pelanggan <span style="color:#A32020">*</span></label>
+              <select id="select-pelanggan" onchange="updateCreditInfo()">
+                <option value="">-- Pilih Pelanggan --</option>
+                <option value="1" data-limit="80000000" data-piutang="15000000">PLG-001 – Toko Maju Jaya (Surabaya)</option>
+                <option value="2" data-limit="50000000" data-piutang="8500000">PLG-002 – Toko Sejahtera (Bandung)</option>
+                <option value="3" data-limit="60000000" data-piutang="54800000">PLG-003 – UD Prima Furniture (Yogyakarta)</option>
+                <option value="4" data-limit="40000000" data-piutang="31500000">PLG-004 – Toko Indah Makmur (Makassar)</option>
+                <option value="5" data-limit="35000000" data-piutang="12000000">PLG-005 – Toko Berkah Jaya (Semarang)</option>
+                <option value="6" data-limit="100000000" data-piutang="30500000">PLG-006 – CV Karya Mandiri (Jakarta)</option>
+              </select>
+              <span id="err-pelanggan" class="form-error hidden">Pelanggan wajib dipilih</span>
+            </div>
+            <div class="form-group full">
+              <label>Alamat Pengiriman <span style="color:#A32020">*</span></label>
+              <input type="text" id="alamat-kirim" placeholder="Terisi otomatis saat pilih pelanggan">
+            </div>
+            <div class="form-group">
+              <label>Sales PIC <span style="color:#A32020">*</span></label>
+              <select>
+                <option>Budi Santoso</option><option>Rina Hartati</option><option>Ahmad Fauzi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Termin Pembayaran <span style="color:#A32020">*</span></label>
+              <select id="termin"><option value="30">NET 30 hari</option><option value="45">NET 45 hari</option><option value="60">NET 60 hari</option></select>
+            </div>
+          </div>
+
+          <!-- CREDIT INDICATOR -->
+          <div id="credit-box" class="credit-box hidden">
+            <div class="credit-item"><div class="ci-label">Credit Limit</div><div class="ci-val" id="ci-limit">—</div></div>
+            <div class="credit-item"><div class="ci-label">Saldo Piutang</div><div class="ci-val" id="ci-piutang">—</div></div>
+            <div class="credit-item"><div class="ci-label">Total Pesanan</div><div class="ci-val" id="ci-pesanan">—</div></div>
+            <div class="credit-item">
+              <div class="ci-label">Sisa Limit</div>
+              <div class="ci-val" id="ci-sisa">—</div>
+              <div class="progress-bar"><div class="progress-fill" id="ci-bar" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div id="credit-alert" class="hidden"></div>
+
+          <!-- ITEM TABLE -->
+          <h3 class="section-title">Daftar Barang Dipesan</h3>
+          <div class="table-wrap">
+            <table class="items-table" id="order-items-table">
+              <thead>
+                <tr><th style="width:32px">No</th><th>Produk <span style="color:#A32020">*</span></th><th style="width:90px">Qty <span style="color:#A32020">*</span></th><th style="width:130px">Harga Satuan</th><th style="width:130px">Subtotal</th><th style="width:40px"></th></tr>
+              </thead>
+              <tbody id="order-items-body">
+                <tr id="item-row-1">
+                  <td>1</td>
+                  <td><select class="item-product w-full" onchange="updateItemPrice(1)">
+                    <option value="">-- Pilih Produk --</option>
+                    <option value="1" data-price="2500000">PRD-001 – Kursi Direktur Model A</option>
+                    <option value="2" data-price="5800000">PRD-002 – Meja Kantor L-Shape</option>
+                    <option value="3" data-price="12000000">PRD-003 – Meja Rapat Premium</option>
+                    <option value="4" data-price="4200000">PRD-004 – Kursi Direktur Deluxe</option>
+                    <option value="5" data-price="3500000">PRD-005 – Lemari Arsip 4 Pintu</option>
+                    <option value="6" data-price="6500000">PRD-006 – Sofa Tunggu 3-Dudukan</option>
+                    <option value="7" data-price="18500000">PRD-007 – Meja Rapat Oval 12 Kursi</option>
+                  </select></td>
+                  <td><input type="number" id="qty-1" class="item-qty w-full" min="1" value="1" onchange="recalcRow(1)"></td>
+                  <td><input type="text" id="price-1" class="item-price w-full" readonly></td>
+                  <td><input type="text" id="sub-1" class="item-sub w-full" readonly style="font-weight:700"></td>
+                  <td><button class="btn btn-secondary btn-sm" onclick="removeItem(1)" title="Hapus">✕</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="btn btn-secondary btn-sm mt-8" onclick="addItemRow()">+ Tambah Barang</button>
+
+          <hr class="divider">
+          <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">
+            <div class="flex gap-8"><span style="min-width:140px;text-align:right;color:var(--text2)">Subtotal:</span><span id="total-sub" style="min-width:130px;text-align:right;font-weight:600">Rp 0</span></div>
+            <div class="flex gap-8"><span style="min-width:140px;text-align:right;color:var(--text2)">PPN (11%):</span><span id="total-ppn" style="min-width:130px;text-align:right;font-weight:600">Rp 0</span></div>
+            <div class="flex gap-8"><span style="min-width:140px;text-align:right;font-weight:700;color:var(--primary)">TOTAL TAGIHAN:</span><span id="total-final" style="min-width:130px;text-align:right;font-size:16px;font-weight:700;color:var(--primary)">Rp 0</span></div>
+          </div>
+          <hr class="divider">
+          <div class="form-group mb-12">
+            <label>Catatan / Instruksi Pengiriman</label>
+            <textarea placeholder="Contoh: Kirim via ekspedisi JNE Cargo, hubungi kontak sebelum pengiriman..."></textarea>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-secondary" onclick="alert('Pesanan disimpan sebagai Draft.')">💾 Simpan Draft</button>
+            <button class="btn btn-warning" onclick="validateOrder()">✔ Validasi Pesanan</button>
+            <button class="btn btn-primary" onclick="submitOrder()">📤 Submit Pesanan</button>
+            <button class="btn btn-secondary" onclick="alert('Cetak Sales Order...')">🖨 Cetak SO</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Riwayat Pesanan</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>No. SP</th><th>Pelanggan</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>SP-2026-0043</td><td>Toko Maju Jaya</td><td class="num">29.415.000</td><td><span class="badge badge-success">Terkirim</span></td></tr>
+              <tr><td>SP-2026-0042</td><td>UD Barokah</td><td class="num">14.300.000</td><td><span class="badge badge-info">Diproses</span></td></tr>
+              <tr><td>SP-2026-0041</td><td>Toko Indah Makmur</td><td class="num">35.000.000</td><td><span class="badge badge-danger">Over Limit</span></td></tr>
+              <tr><td>SP-2026-0040</td><td>Toko Sejahtera</td><td class="num">22.715.000</td><td><span class="badge badge-success">Terkirim</span></td></tr>
+              <tr><td>SP-2026-0039</td><td>UD Prima Furniture</td><td class="num">22.000.000</td><td><span class="badge badge-warning">Over Limit</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PERSETUJUAN KREDIT ==================== -->
+  <div class="page" id="page-kredit">
+    <div class="page-title">Persetujuan Kredit</div>
+    <div class="page-desc">Pesanan yang melebihi batas kredit pelanggan — perlu persetujuan Manajer Keuangan</div>
+    <div class="alert alert-warning"><span class="alert-icon">⚠️</span><span>Terdapat <b>3 pesanan</b> menunggu persetujuan kredit. Pesanan tidak akan diproses sebelum disetujui.</span></div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>No. SP</th><th>Pelanggan</th><th>Credit Limit</th><th>Saldo Piutang</th><th>Nilai Pesanan</th><th>Kelebihan</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>SP-2026-0041</b></td><td>Toko Indah Makmur – Makassar</td>
+              <td class="num">Rp 40.000.000</td><td class="num" style="color:#D06000">Rp 31.500.000</td>
+              <td class="num">Rp 35.000.000</td><td class="num text-danger"><b>Rp 26.500.000</b></td>
+              <td><span class="badge badge-warning">Menunggu</span></td>
+              <td><div class="btn-group"><button class="btn btn-success btn-sm" onclick="approveCredit(this,'Disetujui')">✔ Setujui</button><button class="btn btn-danger btn-sm" onclick="approveCredit(this,'Ditolak')">✕ Tolak</button></div></td>
+            </tr>
+            <tr>
+              <td><b>SP-2026-0039</b></td><td>UD Prima Furniture – Yogyakarta</td>
+              <td class="num">Rp 60.000.000</td><td class="num" style="color:#D06000">Rp 54.800.000</td>
+              <td class="num">Rp 22.000.000</td><td class="num text-danger"><b>Rp 16.800.000</b></td>
+              <td><span class="badge badge-warning">Menunggu</span></td>
+              <td><div class="btn-group"><button class="btn btn-success btn-sm" onclick="approveCredit(this,'Disetujui')">✔ Setujui</button><button class="btn btn-danger btn-sm" onclick="approveCredit(this,'Ditolak')">✕ Tolak</button></div></td>
+            </tr>
+            <tr>
+              <td><b>SP-2026-0037</b></td><td>Toko Berkah Jaya – Semarang</td>
+              <td class="num">Rp 35.000.000</td><td class="num" style="color:#D06000">Rp 12.000.000</td>
+              <td class="num">Rp 18.500.000</td><td class="num text-danger"><b>Rp 16.500.000</b></td>
+              <td><span class="badge badge-warning">Menunggu</span></td>
+              <td><div class="btn-group"><button class="btn btn-success btn-sm" onclick="approveCredit(this,'Disetujui')">✔ Setujui</button><button class="btn btn-danger btn-sm" onclick="approveCredit(this,'Ditolak')">✕ Tolak</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <hr class="divider">
+      <div class="form-group" style="max-width:400px">
+        <label>Catatan Manajer (Opsional)</label>
+        <textarea placeholder="Tambahkan catatan keputusan kredit..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FAKTUR PENJUALAN ==================== -->
+  <div class="page" id="page-faktur">
+    <div class="page-title">Faktur Penjualan</div>
+    <div class="page-desc">Daftar dan pengelolaan faktur penjualan kredit</div>
+    <div class="card">
+      <div class="card-header">
+        <div class="flex gap-8 items-center flex-wrap">
+          <input type="text" placeholder="🔍 Cari nomor faktur..." style="width:200px">
+          <select style="width:150px"><option>Semua Status</option><option>Belum Dibayar</option><option>Dibayar Sebagian</option><option>Lunas</option></select>
+          <input type="month" value="2026-04" style="width:140px">
+        </div>
+        <button class="btn btn-primary" onclick="alert('Generate faktur dari pesanan yang sudah terkirim...')">+ Generate Faktur</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>No. Faktur</th><th>No. SP</th><th>Pelanggan</th><th>Tgl Faktur</th><th>Jatuh Tempo</th><th>Total Tagihan</th><th>Saldo Terutang</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody>
+            <tr><td><b>INV-2026-0043</b></td><td>SP-2026-0043</td><td>Toko Maju Jaya</td><td>25 Mar 2026</td><td>24 Apr 2026</td><td class="num">Rp 29.415.000</td><td class="num">Rp 29.415.000</td><td><span class="badge badge-warning">Belum Dibayar</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-detail-faktur','Detail Faktur')">Detail</button><button class="btn btn-secondary btn-sm">🖨</button></div></td></tr>
+            <tr><td><b>INV-2026-0040</b></td><td>SP-2026-0040</td><td>Toko Sejahtera</td><td>18 Mar 2026</td><td>17 Apr 2026</td><td class="num">Rp 22.715.000</td><td class="num">Rp 10.000.000</td><td><span class="badge badge-info">Dibayar Sebagian</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-detail-faktur','Detail Faktur')">Detail</button><button class="btn btn-secondary btn-sm">🖨</button></div></td></tr>
+            <tr><td><b>INV-2026-0035</b></td><td>SP-2026-0035</td><td>Toko Maju Sejahtera</td><td>10 Mar 2026</td><td style="color:#A32020;font-weight:700">9 Apr 2026</td><td class="num">Rp 15.500.000</td><td class="num">Rp 15.500.000</td><td><span class="badge badge-danger">Jatuh Tempo</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-detail-faktur','Detail Faktur')">Detail</button><button class="btn btn-secondary btn-sm">🖨</button></div></td></tr>
+            <tr><td><b>INV-2026-0021</b></td><td>SP-2026-0021</td><td>Toko Indah Makmur</td><td>28 Jan 2026</td><td style="color:#A32020;font-weight:700">28 Feb 2026</td><td class="num">Rp 25.000.000</td><td class="num" style="color:#A32020;font-weight:700">Rp 25.000.000</td><td><span class="badge badge-danger">Terlambat 39hr</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-detail-faktur','Detail Faktur')">Detail</button><button class="btn btn-secondary btn-sm">🖨</button></div></td></tr>
+            <tr><td><b>INV-2026-0018</b></td><td>SP-2026-0018</td><td>CV Karya Mandiri</td><td>4 Feb 2026</td><td style="color:#A32020;font-weight:700">5 Mar 2026</td><td class="num">Rp 18.000.000</td><td class="num" style="color:#A32020;font-weight:700">Rp 18.000.000</td><td><span class="badge badge-danger">Terlambat 34hr</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-detail-faktur','Detail Faktur')">Detail</button><button class="btn btn-secondary btn-sm">🖨</button></div></td></tr>
+            <tr><td><b>INV-2026-0012</b></td><td>SP-2026-0012</td><td>UD Barokah Furniture</td><td>15 Jan 2026</td><td>14 Feb 2026</td><td class="num">Rp 9.625.000</td><td class="num text-success">Rp 0</td><td><span class="badge badge-success">Lunas</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-detail-faktur','Detail Faktur')">Detail</button><button class="btn btn-secondary btn-sm">🖨</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PENGIRIMAN ==================== -->
+  <div class="page" id="page-pengiriman">
+    <div class="page-title">Surat Jalan &amp; Pengiriman</div>
+    <div class="page-desc">Kelola dokumen pengiriman barang kepada pelanggan</div>
+    <div class="card">
+      <div class="card-header">
+        <div class="flex gap-8 items-center flex-wrap">
+          <input type="text" placeholder="🔍 Cari nomor surat jalan..." style="width:220px">
+          <select style="width:140px"><option>Semua Status</option><option>Diproses</option><option>Dikirim</option><option>Diterima</option></select>
+        </div>
+        <button class="btn btn-secondary" onclick="alert('Cetak surat jalan terpilih...')">🖨 Cetak Surat Jalan</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>No. SJ</th><th>No. SP</th><th>Pelanggan</th><th>Tgl Kirim</th><th>Tujuan</th><th>Ekspedisi</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody>
+            <tr><td><b>SJ-2026-0043</b></td><td>SP-2026-0043</td><td>Toko Maju Jaya</td><td>26 Mar 2026</td><td>Surabaya</td><td>JNE Cargo</td><td><span class="badge badge-success">Diterima</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-update-kirim','Update Status Pengiriman')">Update</button><button class="btn btn-secondary btn-sm">🖨</button></div></td></tr>
+            <tr><td><b>SJ-2026-0042</b></td><td>SP-2026-0042</td><td>UD Barokah</td><td>8 Apr 2026</td><td>Solo</td><td>Sicepat Cargo</td><td><span class="badge badge-info">Dikirim</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-update-kirim','Update Status Pengiriman')">Update</button><button class="btn btn-secondary btn-sm">🖨</button></div></td></tr>
+            <tr><td><b>SJ-2026-0038</b></td><td>SP-2026-0038</td><td>Toko Berkah Jaya</td><td>5 Apr 2026</td><td>Semarang</td><td>Truck Sendiri</td><td><span class="badge badge-warning">Diproses</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-update-kirim','Update Status Pengiriman')">Update</button><button class="btn btn-secondary btn-sm">🖨</button></div></td></tr>
+            <tr><td><b>SJ-2026-0040</b></td><td>SP-2026-0040</td><td>Toko Sejahtera</td><td>20 Mar 2026</td><td>Bandung</td><td>JNE Cargo</td><td><span class="badge badge-success">Diterima</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-update-kirim','Update Status Pengiriman')">Update</button><button class="btn btn-secondary btn-sm">🖨</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PEMBAYARAN PIUTANG ==================== -->
+  <div class="page" id="page-pembayaran">
+    <div class="page-title">Pencatatan Pembayaran Piutang</div>
+    <div class="page-desc">Catat pembayaran piutang dari pelanggan</div>
+    <div class="two-col" style="align-items:start">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Form Pembayaran Baru</div></div>
+        <div class="form-grid mb-12">
+          <div class="form-group"><label>No. Kwitansi</label><input type="text" value="KWT-2026-0087" readonly></div>
+          <div class="form-group"><label>Tanggal Bayar <span style="color:#A32020">*</span></label><input type="date" value="2026-04-09"></div>
+          <div class="form-group full">
+            <label>Pelanggan <span style="color:#A32020">*</span></label>
+            <select id="pay-pelanggan" onchange="updateInvoiceList()">
+              <option value="">-- Pilih Pelanggan --</option>
+              <option value="1">PLG-001 – Toko Maju Jaya</option>
+              <option value="3">PLG-003 – UD Prima Furniture</option>
+              <option value="4">PLG-004 – Toko Indah Makmur</option>
+              <option value="5">PLG-005 – Toko Berkah Jaya</option>
+              <option value="6">PLG-006 – CV Karya Mandiri</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Nomor Faktur <span style="color:#A32020">*</span></label>
+            <select id="pay-faktur" onchange="updateFakturInfo()">
+              <option value="">-- Pilih Faktur --</option>
+              <option value="inv43" data-saldo="29415000">INV-2026-0043 – Rp 29.415.000</option>
+              <option value="inv40" data-saldo="10000000">INV-2026-0040 – Rp 10.000.000 (sisa)</option>
+              <option value="inv35" data-saldo="15500000">INV-2026-0035 – Rp 15.500.000</option>
+              <option value="inv21" data-saldo="25000000">INV-2026-0021 – Rp 25.000.000</option>
+              <option value="inv18" data-saldo="18000000">INV-2026-0018 – Rp 18.000.000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Saldo Faktur (Terutang)</label>
+            <input type="text" id="pay-saldo" readonly>
+          </div>
+          <div class="form-group">
+            <label>Jumlah Bayar <span style="color:#A32020">*</span></label>
+            <input type="number" id="pay-jumlah" placeholder="Masukkan jumlah..." oninput="validatePayment()">
+            <span id="pay-err" class="form-error hidden">Jumlah bayar melebihi saldo faktur!</span>
+          </div>
+          <div class="form-group full">
+            <label>Metode Pembayaran <span style="color:#A32020">*</span></label>
+            <select id="pay-metode" onchange="toggleRefField()">
+              <option value="tunai">Tunai</option>
+              <option value="transfer">Transfer Bank</option>
+              <option value="ewallet">E-Wallet (GoPay/OVO)</option>
+            </select>
+          </div>
+          <div class="form-group full" id="ref-group" style="display:none">
+            <label>Nomor Referensi <span style="color:#A32020">*</span> <span class="form-hint">(Wajib untuk metode elektronik)</span></label>
+            <input type="text" id="pay-ref" placeholder="Contoh: REF2026040901234">
+            <span id="ref-err" class="form-error hidden">Nomor referensi wajib untuk pembayaran elektronik!</span>
+          </div>
+          <div class="form-group full">
+            <label>Keterangan</label>
+            <textarea rows="2" placeholder="Catatan tambahan pembayaran..."></textarea>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="submitPayment()">💾 Simpan Pembayaran</button>
+          <button class="btn btn-secondary" onclick="alert('Cetak kwitansi...')">🖨 Cetak Kwitansi</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Histori Pembayaran</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>No. KWT</th><th>Pelanggan</th><th>Faktur</th><th>Jumlah</th><th>Metode</th></tr></thead>
+            <tbody>
+              <tr><td>KWT-2026-0086</td><td>Toko Maju Jaya</td><td>INV-0040</td><td class="num">Rp 12.715.000</td><td><span class="badge badge-info">Transfer</span></td></tr>
+              <tr><td>KWT-2026-0085</td><td>UD Barokah</td><td>INV-0012</td><td class="num">Rp 9.625.000</td><td><span class="badge badge-success">Tunai</span></td></tr>
+              <tr><td>KWT-2026-0084</td><td>Toko Graha</td><td>INV-0033</td><td class="num">Rp 22.000.000</td><td><span class="badge badge-info">Transfer</span></td></tr>
+              <tr><td>KWT-2026-0083</td><td>CV Karya Mandiri</td><td>INV-0029</td><td class="num">Rp 18.500.000</td><td><span class="badge badge-neutral">E-Wallet</span></td></tr>
+              <tr><td>KWT-2026-0082</td><td>Toko Sejahtera</td><td>INV-0031</td><td class="num">Rp 8.400.000</td><td><span class="badge badge-info">Transfer</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LAPORAN PIUTANG ==================== -->
+  <div class="page" id="page-laporan-piutang">
+    <div class="page-title">Laporan Piutang Dagang</div>
+    <div class="page-desc">Ringkasan saldo piutang per pelanggan — CV. Furniture Indah</div>
+    <div class="card">
+      <div class="card-header">
+        <div class="flex gap-8 items-center flex-wrap">
+          <input type="month" value="2026-04" style="width:140px">
+          <select style="width:200px"><option>Semua Pelanggan</option><option>Toko Maju Jaya</option><option>Toko Sejahtera</option><option>UD Prima Furniture</option><option>Toko Indah Makmur</option></select>
+          <select style="width:130px"><option>Semua Status</option><option>Belum Lunas</option><option>Lunas</option></select>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="alert('Export PDF...')">📄 Export PDF</button>
+          <button class="btn btn-secondary" onclick="alert('Export Excel...')">📊 Export Excel</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pelanggan</th><th>Kota</th><th>Credit Limit</th><th>Total Piutang</th><th>Terbayar</th><th>Saldo Terutang</th><th>Faktur Aktif</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>Toko Maju Jaya</b></td><td>Surabaya</td><td class="num">Rp 80.000.000</td><td class="num">Rp 29.415.000</td><td class="num">Rp 0</td><td class="num fw-700">Rp 29.415.000</td><td class="num">1</td><td><span class="badge badge-warning">Berjalan</span></td></tr>
+            <tr><td><b>Toko Sejahtera</b></td><td>Bandung</td><td class="num">Rp 50.000.000</td><td class="num">Rp 22.715.000</td><td class="num">Rp 12.715.000</td><td class="num fw-700">Rp 10.000.000</td><td class="num">1</td><td><span class="badge badge-info">Sebagian</span></td></tr>
+            <tr><td><b>UD Prima Furniture</b></td><td>Yogyakarta</td><td class="num">Rp 60.000.000</td><td class="num">Rp 54.800.000</td><td class="num">Rp 0</td><td class="num fw-700 text-danger">Rp 54.800.000</td><td class="num">3</td><td><span class="badge badge-danger">Kritikal</span></td></tr>
+            <tr><td><b>Toko Indah Makmur</b></td><td>Makassar</td><td class="num">Rp 40.000.000</td><td class="num">Rp 30.500.000</td><td class="num">Rp 5.500.000</td><td class="num fw-700 text-danger">Rp 25.000.000</td><td class="num">2</td><td><span class="badge badge-danger">Terlambat</span></td></tr>
+            <tr><td><b>Toko Berkah Jaya</b></td><td>Semarang</td><td class="num">Rp 35.000.000</td><td class="num">Rp 12.000.000</td><td class="num">Rp 0</td><td class="num fw-700">Rp 12.000.000</td><td class="num">2</td><td><span class="badge badge-warning">Berjalan</span></td></tr>
+            <tr><td><b>CV Karya Mandiri</b></td><td>Jakarta</td><td class="num">Rp 100.000.000</td><td class="num">Rp 48.500.000</td><td class="num">Rp 30.500.000</td><td class="num fw-700" style="color:#D06000">Rp 18.000.000</td><td class="num">1</td><td><span class="badge badge-warning">Terlambat</span></td></tr>
+            <tr><td><b>Toko Graha Furniture</b></td><td>Medan</td><td class="num">Rp 45.000.000</td><td class="num">Rp 22.000.000</td><td class="num">Rp 22.000.000</td><td class="num fw-700 text-success">Rp 0</td><td class="num">0</td><td><span class="badge badge-success">Lunas</span></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="3">Total</td><td class="num">Rp 219.930.000</td><td class="num">Rp 70.715.000</td><td class="num text-danger">Rp 149.215.000</td><td class="num">10</td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AGING SCHEDULE ==================== -->
+  <div class="page" id="page-aging">
+    <div class="page-title">Laporan Piutang Jatuh Tempo (Aging Schedule)</div>
+    <div class="page-desc">Klasifikasi piutang berdasarkan usia keterlambatan — per 9 April 2026</div>
+    <div class="alert alert-danger"><span class="alert-icon">🔴</span><span>Terdapat <b>Rp 43.000.000</b> piutang berusia &gt;90 hari yang memerlukan tindakan segera.</span></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="flex gap-8 items-center flex-wrap">
+          <input type="date" value="2026-04-09" style="width:150px">
+          <select style="width:190px"><option>Semua Pelanggan</option></select>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="alert('Export aging schedule...')">📄 Export PDF</button>
+          <button class="btn btn-secondary" onclick="alert('Export Excel...')">📊 Export Excel</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pelanggan</th>
+              <th class="num">Total Piutang</th>
+              <th class="num" style="background:#EAF7EE;color:#1E7C45">Current</th>
+              <th class="num" style="background:#FEF7E6;color:#8A5E00">1–30 Hari</th>
+              <th class="num" style="background:#FEF7E6;color:#8A5E00">31–60 Hari</th>
+              <th class="num" style="background:#FDEAEA;color:#A32020">61–90 Hari</th>
+              <th class="num" style="background:#FDEAEA;color:#A32020">&gt;90 Hari</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Toko Maju Jaya</b></td><td class="num fw-700">Rp 29.415.000</td><td class="num aging-curr">Rp 29.415.000</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+            <tr><td><b>Toko Sejahtera</b></td><td class="num fw-700">Rp 10.000.000</td><td class="num">—</td><td class="num">Rp 10.000.000</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+            <tr class="aging-row-warn"><td><b>UD Prima Furniture</b></td><td class="num fw-700" style="color:#D06000">Rp 54.800.000</td><td class="num">—</td><td class="num">—</td><td class="num">Rp 54.800.000</td><td class="num">—</td><td class="num">—</td></tr>
+            <tr class="aging-row-over"><td><b>Toko Indah Makmur</b></td><td class="num fw-700 aging-over">Rp 25.000.000</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num aging-over">Rp 25.000.000</td><td class="num">—</td></tr>
+            <tr><td><b>Toko Berkah Jaya</b></td><td class="num fw-700">Rp 12.000.000</td><td class="num aging-curr">Rp 12.000.000</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+            <tr class="aging-row-over"><td><b>CV Karya Mandiri</b></td><td class="num fw-700 aging-over">Rp 18.000.000</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num aging-over">Rp 18.000.000</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>TOTAL</td><td class="num">Rp 149.215.000</td><td class="num">Rp 41.415.000</td><td class="num">Rp 10.000.000</td><td class="num">Rp 54.800.000</td><td class="num">Rp 25.000.000</td><td class="num">Rp 18.000.000</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STATISTIK ==================== -->
+  <div class="page" id="page-statistik">
+    <div class="page-title">Statistik Penjualan</div>
+    <div class="page-desc">Analisis performa penjualan CV. Furniture Indah — Q1 2026</div>
+    <div class="two-col">
+      <div class="card"><div class="card-header"><div class="card-title">Penjualan per Produk (Unit)</div></div><div class="bar-chart" id="chart-produk"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title">Penjualan per Wilayah (Q1 2026)</div></div><div class="bar-chart" id="chart-wilayah"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Top 5 Pelanggan — Q1 2026</div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rank</th><th>Pelanggan</th><th>Kota</th><th>Total Pembelian</th><th>Jumlah SO</th><th>Rata-rata/SO</th></tr></thead>
+          <tbody>
+            <tr><td><b>1</b></td><td>CV Karya Mandiri</td><td>Jakarta</td><td class="num fw-700">Rp 312.500.000</td><td class="num">88</td><td class="num">Rp 3.551.136</td></tr>
+            <tr><td><b>2</b></td><td>Toko Maju Jaya</td><td>Surabaya</td><td class="num fw-700">Rp 264.800.000</td><td class="num">72</td><td class="num">Rp 3.677.778</td></tr>
+            <tr><td><b>3</b></td><td>UD Prima Furniture</td><td>Yogyakarta</td><td class="num fw-700">Rp 198.000.000</td><td class="num">54</td><td class="num">Rp 3.666.667</td></tr>
+            <tr><td><b>4</b></td><td>Toko Graha Furniture</td><td>Medan</td><td class="num fw-700">Rp 176.400.000</td><td class="num">48</td><td class="num">Rp 3.675.000</td></tr>
+            <tr><td><b>5</b></td><td>Toko Berkah Jaya</td><td>Semarang</td><td class="num fw-700">Rp 142.500.000</td><td class="num">40</td><td class="num">Rp 3.562.500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MANAJEMEN PENGGUNA ==================== -->
+  <div class="page" id="page-admin">
+    <div class="page-title">Manajemen Pengguna</div>
+    <div class="page-desc">Kelola akun pengguna dan hak akses sistem SIPP-FI</div>
+    <div class="card">
+      <div class="card-header">
+        <input type="text" placeholder="🔍 Cari pengguna..." style="width:200px">
+        <button class="btn btn-primary" onclick="openModal('modal-form-user','Tambah Pengguna Baru')">+ Tambah Pengguna</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Nama</th><th>Username</th><th>Divisi</th><th>Role</th><th>Terakhir Login</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody>
+            <tr><td>USR-001</td><td><b>Budi Santoso</b></td><td>budi.s</td><td>Penjualan</td><td><span class="badge badge-info">Staf Penjualan</span></td><td>09 Apr 2026 08:12</td><td><span class="badge badge-success">Aktif</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-user','Edit Pengguna')">Edit</button><button class="btn btn-danger btn-sm">Nonaktif</button></div></td></tr>
+            <tr><td>USR-002</td><td><b>Sari Andini</b></td><td>sari.a</td><td>Akuntansi</td><td><span class="badge badge-dark">Staf Akuntansi</span></td><td>09 Apr 2026 07:58</td><td><span class="badge badge-success">Aktif</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-user','Edit Pengguna')">Edit</button><button class="btn btn-danger btn-sm">Nonaktif</button></div></td></tr>
+            <tr><td>USR-003</td><td><b>Eko Purnomo</b></td><td>eko.p</td><td>Gudang</td><td><span class="badge badge-warning">Staf Gudang</span></td><td>08 Apr 2026 15:44</td><td><span class="badge badge-success">Aktif</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-user','Edit Pengguna')">Edit</button><button class="btn btn-danger btn-sm">Nonaktif</button></div></td></tr>
+            <tr><td>USR-004</td><td><b>Dewi Rahayu</b></td><td>dewi.r</td><td>Pengiriman</td><td><span class="badge badge-neutral">Staf Pengiriman</span></td><td>08 Apr 2026 13:20</td><td><span class="badge badge-success">Aktif</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-user','Edit Pengguna')">Edit</button><button class="btn btn-danger btn-sm">Nonaktif</button></div></td></tr>
+            <tr><td>USR-005</td><td><b>Ratna Sari</b></td><td>ratna.s</td><td>Manajemen</td><td><span class="badge badge-danger">Manajer Keuangan</span></td><td>09 Apr 2026 09:05</td><td><span class="badge badge-success">Aktif</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-user','Edit Pengguna')">Edit</button><button class="btn btn-danger btn-sm">Nonaktif</button></div></td></tr>
+            <tr><td>USR-006</td><td><b>Hendra Admin</b></td><td>admin</td><td>IT</td><td><span class="badge badge-dark">Administrator</span></td><td>09 Apr 2026 10:00</td><td><span class="badge badge-success">Aktif</span></td><td><div class="btn-group"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-form-user','Edit Pengguna')">Edit</button><button class="btn btn-danger btn-sm" disabled style="opacity:.4">Nonaktif</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+</div><!-- /screen-app -->
+
+<!-- ==================== MODALS ==================== -->
+<div class="modal-overlay" id="modal-form-pelanggan">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title" id="modal-form-pelanggan-title">Tambah Pelanggan Baru</div><button class="modal-close" onclick="closeModal('modal-form-pelanggan')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>ID Pelanggan</label><input type="text" value="PLG-009" readonly></div>
+        <div class="form-group"><label>Status</label><select><option>Aktif</option><option>Tidak Aktif</option></select></div>
+        <div class="form-group full"><label>Nama Toko <span style="color:#A32020">*</span></label><input type="text" placeholder="Contoh: Toko Furniture Jaya"></div>
+        <div class="form-group full"><label>Alamat Lengkap <span style="color:#A32020">*</span></label><textarea rows="2" placeholder="Jl. ..."></textarea></div>
+        <div class="form-group"><label>Kota <span style="color:#A32020">*</span></label><input type="text" placeholder="Kota"></div>
+        <div class="form-group"><label>Provinsi</label><input type="text" placeholder="Provinsi"></div>
+        <div class="form-group"><label>Nama PIC <span style="color:#A32020">*</span></label><input type="text" placeholder="Nama penanggung jawab"></div>
+        <div class="form-group"><label>No. Telepon <span style="color:#A32020">*</span></label><input type="text" placeholder="0xx-xxxxxxx"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="email@toko.com"></div>
+        <div class="form-group"><label>NPWP</label><input type="text" placeholder="xx.xxx.xxx.x-xxx.xxx"></div>
+        <div class="form-group"><label>Credit Limit (Rp) <span style="color:#A32020">*</span></label><input type="number" value="30000000"></div>
+        <div class="form-group"><label>Termin Pembayaran</label><select><option>30 hari</option><option>45 hari</option><option>60 hari</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-form-pelanggan')">Batal</button><button class="btn btn-primary" onclick="closeModal('modal-form-pelanggan');alert('Data pelanggan berhasil disimpan!')">Simpan</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-form-produk">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title" id="modal-form-produk-title">Tambah Produk Baru</div><button class="modal-close" onclick="closeModal('modal-form-produk')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>Kode Produk</label><input type="text" value="PRD-009" readonly></div>
+        <div class="form-group"><label>Status</label><select><option>Aktif</option><option>Tidak Aktif</option></select></div>
+        <div class="form-group full"><label>Nama Produk <span style="color:#A32020">*</span></label><input type="text" placeholder="Nama produk mebel"></div>
+        <div class="form-group"><label>Kategori <span style="color:#A32020">*</span></label><select><option>Kursi Kantor</option><option>Meja Kantor</option><option>Lemari Arsip</option><option>Sofa Kantor</option><option>Aksesori</option></select></div>
+        <div class="form-group"><label>Satuan</label><select><option>Unit</option><option>Set</option><option>Panel</option></select></div>
+        <div class="form-group"><label>Harga Jual (Rp) <span style="color:#A32020">*</span></label><input type="number" placeholder="0"></div>
+        <div class="form-group"><label>Harga Pokok (Rp)</label><input type="number" placeholder="0"></div>
+        <div class="form-group"><label>Stok Awal</label><input type="number" placeholder="0" value="0"></div>
+        <div class="form-group"><label>Stok Minimum</label><input type="number" placeholder="5" value="5"></div>
+        <div class="form-group full"><label>Deskripsi</label><textarea rows="2" placeholder="Deskripsi produk..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-form-produk')">Batal</button><button class="btn btn-primary" onclick="closeModal('modal-form-produk');alert('Data produk berhasil disimpan!')">Simpan</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-detail-faktur">
+  <div class="modal" style="width:600px">
+    <div class="modal-header"><div class="modal-title">Detail Faktur: INV-2026-0043</div><button class="modal-close" onclick="closeModal('modal-detail-faktur')">✕</button></div>
+    <div class="modal-body">
+      <div style="border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+          <div><div class="text-xs text-muted">No. Faktur</div><div class="fw-700" style="color:var(--primary)">INV-2026-0043</div></div>
+          <div><div class="text-xs text-muted">No. Sales Order</div><div class="fw-700">SP-2026-0043</div></div>
+          <div><div class="text-xs text-muted">Tanggal Faktur</div><div>25 Mar 2026</div></div>
+          <div><div class="text-xs text-muted">Jatuh Tempo</div><div style="color:#D06000;font-weight:700">24 Apr 2026</div></div>
+        </div>
+        <div class="mb-8"><span class="text-muted text-sm">Pelanggan:</span> <b>Toko Maju Jaya – Surabaya</b></div>
+        <div><span class="text-muted text-sm">Alamat Kirim:</span> Jl. Pemuda No. 45, Surabaya 60271</div>
+      </div>
+      <table>
+        <thead><tr><th>No.</th><th>Produk</th><th>Qty</th><th class="num">Harga</th><th class="num">Subtotal</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Kursi Direktur Model A</td><td>5 unit</td><td class="num">Rp 2.500.000</td><td class="num">Rp 12.500.000</td></tr>
+          <tr><td>2</td><td>Meja Rapat Oval 12 Kursi</td><td>1 unit</td><td class="num">Rp 14.000.000</td><td class="num">Rp 14.000.000</td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-top:10px">
+        <div class="flex gap-8"><span style="min-width:120px;text-align:right;color:var(--text2)">Subtotal:</span><span style="min-width:120px;text-align:right">Rp 26.500.000</span></div>
+        <div class="flex gap-8"><span style="min-width:120px;text-align:right;color:var(--text2)">PPN 11%:</span><span style="min-width:120px;text-align:right">Rp 2.915.000</span></div>
+        <div class="flex gap-8"><span style="min-width:120px;text-align:right;font-weight:700">Total Tagihan:</span><span style="min-width:120px;text-align:right;font-weight:700;color:var(--primary);font-size:15px">Rp 29.415.000</span></div>
+      </div>
+      <div class="mt-12" style="padding-top:10px;border-top:1px solid var(--border)"><span class="text-muted text-sm">Status:</span> <span class="badge badge-warning">Belum Dibayar</span></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-detail-faktur')">Tutup</button><button class="btn btn-primary" onclick="alert('Cetak faktur...')">🖨 Cetak Faktur</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-update-kirim">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Update Status Pengiriman</div><button class="modal-close" onclick="closeModal('modal-update-kirim')">✕</button></div>
+    <div class="modal-body">
+      <div class="status-steps"><div class="step done">✓ Diproses</div><div class="step current">• Dikirim</div><div class="step">Diterima</div></div>
+      <div class="form-grid">
+        <div class="form-group full"><label>Status Pengiriman Baru</label><select><option>Diproses</option><option selected>Dikirim</option><option>Diterima Pelanggan</option></select></div>
+        <div class="form-group full"><label>No. Resi / Keterangan</label><input type="text" placeholder="Masukkan nomor resi ekspedisi..."></div>
+        <div class="form-group full"><label>Tanggal Update</label><input type="date" value="2026-04-09"></div>
+        <div class="form-group full"><label>Penerima Barang</label><input type="text" placeholder="Nama penerima di lokasi tujuan"></div>
+        <div class="form-group full"><label>Catatan</label><textarea rows="2" placeholder="Catatan pengiriman..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-update-kirim')">Batal</button><button class="btn btn-primary" onclick="closeModal('modal-update-kirim');alert('Status pengiriman berhasil diperbarui!')">Simpan Update</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-form-user">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title" id="modal-form-user-title">Tambah Pengguna Baru</div><button class="modal-close" onclick="closeModal('modal-form-user')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group full"><label>Nama Lengkap <span style="color:#A32020">*</span></label><input type="text" placeholder="Nama lengkap pengguna"></div>
+        <div class="form-group"><label>Username <span style="color:#A32020">*</span></label><input type="text" placeholder="username"></div>
+        <div class="form-group"><label>Password <span style="color:#A32020">*</span></label><input type="password" placeholder="••••••••"></div>
+        <div class="form-group"><label>Divisi</label><select><option>Penjualan</option><option>Akuntansi</option><option>Gudang</option><option>Pengiriman</option><option>Manajemen</option><option>IT</option></select></div>
+        <div class="form-group"><label>Role / Hak Akses</label><select><option>Staf Penjualan</option><option>Staf Akuntansi</option><option>Staf Gudang</option><option>Staf Pengiriman</option><option>Manajer Keuangan</option><option>Administrator</option></select></div>
+        <div class="form-group full"><label>Email</label><input type="email" placeholder="email@indahfurniture.co.id"></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-form-user')">Batal</button><button class="btn btn-primary" onclick="closeModal('modal-form-user');alert('Data pengguna berhasil disimpan!')">Simpan</button></div>
+  </div>
+</div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// ===== LOGIN =====
+const roleData = {
+  'akuntansi': {name:'Sari Andini', role:'Staf Akuntansi', initials:'SA'},
+  'penjualan': {name:'Budi Santoso', role:'Staf Penjualan', initials:'BS'},
+  'gudang':    {name:'Eko Purnomo', role:'Staf Gudang', initials:'EP'},
+  'pengiriman':{name:'Dewi Rahayu', role:'Staf Pengiriman', initials:'DR'},
+  'manajer':   {name:'Ratna Sari', role:'Manajer Keuangan', initials:'RS'},
+  'admin':     {name:'Hendra Admin', role:'Administrator', initials:'HA'}
+};
+
+function doLogin() {
+  const u = document.getElementById('inp-user').value.trim();
+  const p = document.getElementById('inp-pass').value;
+  const r = document.getElementById('inp-role').value;
+  const err = document.getElementById('login-err');
+  if (!u || !p) { err.style.display = 'block'; return; }
+  if (p !== 'admin123') { err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  applyRole(r);
+  document.getElementById('role-switcher').value = r;
+  document.getElementById('screen-login').style.display = 'none';
+  document.getElementById('screen-app').style.display = 'flex';
+  updateCharts();
+}
+
+function doLogout() {
+  document.getElementById('screen-app').style.display = 'none';
+  document.getElementById('screen-login').style.display = 'flex';
+  showPage('dashboard');
+}
+
+document.getElementById('inp-pass').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') doLogin();
+});
+
+// ===== ROLE SWITCHER =====
+function applyRole(val) {
+  const u = roleData[val] || roleData['akuntansi'];
+  document.getElementById('user-name').textContent = u.name;
+  document.getElementById('user-role').textContent = u.role;
+  document.getElementById('user-avatar').textContent = u.initials;
+}
+function switchRole(val) { applyRole(val); }
+
+// ===== DATE =====
+(function() {
+  const d = new Date();
+  const opts = {weekday:'long', year:'numeric', month:'long', day:'numeric'};
+  document.getElementById('current-date').textContent = d.toLocaleDateString('id-ID', opts);
+})();
+
+// ===== NAVIGATION =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const pg = document.getElementById('page-' + id);
+  if (pg) pg.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'")) n.classList.add('active');
+  });
+  const titles = {
+    'dashboard':'Dashboard','pelanggan':'Data Pelanggan','produk':'Produk & Stok',
+    'pesanan':'Pesanan Penjualan','kredit':'Persetujuan Kredit','faktur':'Faktur Penjualan',
+    'pengiriman':'Surat Jalan & Pengiriman','pembayaran':'Pembayaran Piutang',
+    'laporan-piutang':'Laporan Piutang Dagang','aging':'Piutang Jatuh Tempo',
+    'statistik':'Statistik Penjualan','admin':'Manajemen Pengguna'
+  };
+  document.getElementById('page-title').textContent = titles[id] || id;
+  window.scrollTo(0, 0);
+}
+
+// ===== MODALS =====
+function openModal(id, title) {
+  const m = document.getElementById(id);
+  if (!m) return;
+  m.classList.add('open');
+  const t = document.getElementById(id + '-title');
+  if (t) t.textContent = title;
+}
+function closeModal(id) {
+  const m = document.getElementById(id);
+  if (m) m.classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+});
+
+// ===== ORDER FORM =====
+let itemRowCount = 1;
+
+function updateCreditInfo() {
+  const sel = document.getElementById('select-pelanggan');
+  const opt = sel.options[sel.selectedIndex];
+  const box = document.getElementById('credit-box');
+  const alertEl = document.getElementById('credit-alert');
+  if (!opt.value) { box.classList.add('hidden'); alertEl.className = 'hidden'; return; }
+  box.classList.remove('hidden');
+  const limit = parseInt(opt.dataset.limit);
+  const piutang = parseInt(opt.dataset.piutang);
+  const addrs = {
+    '1':'Jl. Pemuda No. 45, Surabaya 60271',
+    '2':'Jl. Sudirman No. 12, Bandung 40123',
+    '3':'Jl. Malioboro No. 88, Yogyakarta 55213',
+    '4':'Jl. Sam Ratulangi No. 55, Makassar 90125',
+    '5':'Jl. Pandanaran No. 22, Semarang 50241',
+    '6':'Jl. Sudirman Kav. 52, Jakarta 10220'
+  };
+  document.getElementById('alamat-kirim').value = addrs[opt.value] || '';
+  recalcTotal(limit, piutang);
+}
+
+function updateItemPrice(rowNum) {
+  const sel = document.querySelector('#item-row-' + rowNum + ' .item-product');
+  if (!sel) return;
+  const opt = sel.options[sel.selectedIndex];
+  const price = parseInt(opt.dataset.price || 0);
+  const priceEl = document.getElementById('price-' + rowNum);
+  if (priceEl) priceEl.value = price ? formatRp(price) : '';
+  recalcRow(rowNum);
+}
+
+function recalcRow(rowNum) {
+  const qty = parseInt(document.getElementById('qty-' + rowNum)?.value || 0);
+  const priceEl = document.getElementById('price-' + rowNum);
+  const subEl = document.getElementById('sub-' + rowNum);
+  if (!priceEl || !subEl) return;
+  const price = parseRp(priceEl.value);
+  const sub = price * qty;
+  subEl.value = sub > 0 ? formatRp(sub) : '';
+  const selP = document.getElementById('select-pelanggan');
+  const opt = selP ? selP.options[selP.selectedIndex] : null;
+  const limit = opt && opt.dataset.limit ? parseInt(opt.dataset.limit) : 0;
+  const piutang = opt && opt.dataset.piutang ? parseInt(opt.dataset.piutang) : 0;
+  recalcTotal(limit, piutang);
+}
+
+function recalcTotal(limit, piutang) {
+  let subtotal = 0;
+  document.querySelectorAll('.item-sub').forEach(el => { subtotal += parseRp(el.value); });
+  const ppn = Math.round(subtotal * 0.11);
+  const total = subtotal + ppn;
+  document.getElementById('total-sub').textContent = formatRp(subtotal);
+  document.getElementById('total-ppn').textContent = formatRp(ppn);
+  document.getElementById('total-final').textContent = formatRp(total);
+  if (limit > 0) {
+    const sisa = limit - piutang - total;
+    const pct = Math.min(100, Math.round(((piutang + total) / limit) * 100));
+    document.getElementById('ci-limit').textContent = 'Rp ' + (limit / 1e6).toFixed(1) + ' Jt';
+    document.getElementById('ci-piutang').textContent = 'Rp ' + (piutang / 1e6).toFixed(1) + ' Jt';
+    document.getElementById('ci-pesanan').textContent = 'Rp ' + (total / 1e6).toFixed(1) + ' Jt';
+    const sisaEl = document.getElementById('ci-sisa');
+    const bar = document.getElementById('ci-bar');
+    const alertBox = document.getElementById('credit-alert');
+    sisaEl.textContent = 'Rp ' + (Math.abs(sisa) / 1e6).toFixed(1) + ' Jt' + (sisa < 0 ? ' (OVER)' : '');
+    bar.style.width = pct + '%';
+    if (sisa < 0) {
+      sisaEl.className = 'ci-val over'; bar.className = 'progress-fill over';
+      alertBox.className = 'alert alert-danger';
+      alertBox.innerHTML = '<span class="alert-icon">🚫</span><b>PERINGATAN: Pesanan melebihi sisa credit limit sebesar ' + formatRp(Math.abs(sisa)) + '! Pesanan memerlukan persetujuan Manajer Keuangan.</b>';
+    } else if (pct >= 85) {
+      sisaEl.className = 'ci-val warn'; bar.className = 'progress-fill warn';
+      alertBox.className = 'alert alert-warning';
+      alertBox.innerHTML = '<span class="alert-icon">⚠️</span>Sisa credit limit hampir habis (' + pct + '% terpakai). Pesanan masih dapat diproses.';
+    } else {
+      sisaEl.className = 'ci-val ok'; bar.className = 'progress-fill';
+      alertBox.className = 'hidden';
+    }
+  }
+}
+
+let addedRows = 1;
+function addItemRow() {
+  addedRows++;
+  const n = addedRows;
+  const tbody = document.getElementById('order-items-body');
+  const tr = document.createElement('tr');
+  tr.id = 'item-row-' + n;
+  tr.innerHTML = `<td>${n}</td>
+    <td><select class="item-product w-full" onchange="updateItemPrice(${n})">
+      <option value="">-- Pilih Produk --</option>
+      <option value="1" data-price="2500000">PRD-001 – Kursi Direktur Model A</option>
+      <option value="2" data-price="5800000">PRD-002 – Meja Kantor L-Shape</option>
+      <option value="3" data-price="12000000">PRD-003 – Meja Rapat Premium</option>
+      <option value="4" data-price="4200000">PRD-004 – Kursi Direktur Deluxe</option>
+      <option value="5" data-price="3500000">PRD-005 – Lemari Arsip 4 Pintu</option>
+      <option value="6" data-price="6500000">PRD-006 – Sofa Tunggu 3-Dudukan</option>
+      <option value="7" data-price="18500000">PRD-007 – Meja Rapat Oval 12 Kursi</option>
+    </select></td>
+    <td><input type="number" id="qty-${n}" class="item-qty w-full" min="1" value="1" onchange="recalcRow(${n})"></td>
+    <td><input type="text" id="price-${n}" class="item-price w-full" readonly></td>
+    <td><input type="text" id="sub-${n}" class="item-sub w-full" readonly style="font-weight:700"></td>
+    <td><button class="btn btn-secondary btn-sm" onclick="removeItem(${n})" title="Hapus">✕</button></td>`;
+  tbody.appendChild(tr);
+}
+
+function removeItem(n) {
+  const row = document.getElementById('item-row-' + n);
+  if (row && document.querySelectorAll('#order-items-body tr').length > 1) {
+    row.remove();
+    const selP = document.getElementById('select-pelanggan');
+    const opt = selP ? selP.options[selP.selectedIndex] : null;
+    const limit = opt && opt.dataset.limit ? parseInt(opt.dataset.limit) : 0;
+    const piutang = opt && opt.dataset.piutang ? parseInt(opt.dataset.piutang) : 0;
+    recalcTotal(limit, piutang);
+  }
+}
+
+function validateOrder() {
+  const sel = document.getElementById('select-pelanggan');
+  let valid = true;
+  if (!sel.value) { document.getElementById('err-pelanggan').classList.remove('hidden'); valid = false; }
+  else { document.getElementById('err-pelanggan').classList.add('hidden'); }
+  let hasItem = false;
+  document.querySelectorAll('.item-product').forEach(s => { if (s.value) hasItem = true; });
+  if (!hasItem) { alert('Minimal 1 barang harus dipilih!'); valid = false; }
+  let qtyOk = true;
+  document.querySelectorAll('.item-qty').forEach(q => { if (parseInt(q.value) < 1) qtyOk = false; });
+  if (!qtyOk) { alert('Qty tidak boleh 0 atau kosong!'); valid = false; }
+  if (valid) {
+    const alertBox = document.getElementById('credit-alert');
+    if (alertBox && alertBox.classList.contains('alert-danger')) {
+      alert('Validasi TIDAK lolos: Pesanan melebihi credit limit. Diperlukan persetujuan Manajer Keuangan.');
+    } else {
+      alert('Validasi BERHASIL! Pesanan siap untuk di-submit.');
+    }
+  }
+}
+function submitOrder() { validateOrder(); }
+
+// ===== PAYMENT =====
+function updateInvoiceList() {}
+function updateFakturInfo() {
+  const sel = document.getElementById('pay-faktur');
+  const opt = sel.options[sel.selectedIndex];
+  const saldo = parseInt(opt.dataset.saldo || 0);
+  document.getElementById('pay-saldo').value = saldo > 0 ? formatRp(saldo) : '';
+  validatePayment();
+}
+function validatePayment() {
+  const saldo = parseRp(document.getElementById('pay-saldo').value);
+  const jumlah = parseFloat(document.getElementById('pay-jumlah').value) || 0;
+  const errEl = document.getElementById('pay-err');
+  if (saldo > 0 && jumlah > saldo) { errEl.classList.remove('hidden'); document.getElementById('pay-jumlah').classList.add('error'); }
+  else { errEl.classList.add('hidden'); document.getElementById('pay-jumlah').classList.remove('error'); }
+}
+function toggleRefField() {
+  const metode = document.getElementById('pay-metode').value;
+  document.getElementById('ref-group').style.display = (metode !== 'tunai') ? '' : 'none';
+}
+function submitPayment() {
+  const pelanggan = document.getElementById('pay-pelanggan').value;
+  const faktur = document.getElementById('pay-faktur').value;
+  const jumlah = parseFloat(document.getElementById('pay-jumlah').value) || 0;
+  const metode = document.getElementById('pay-metode').value;
+  const ref = document.getElementById('pay-ref').value;
+  const errRef = document.getElementById('ref-err');
+  if (!pelanggan) { alert('Pelanggan wajib dipilih!'); return; }
+  if (!faktur) { alert('Faktur wajib dipilih!'); return; }
+  if (jumlah <= 0) { alert('Jumlah bayar harus lebih dari 0!'); return; }
+  if (metode !== 'tunai' && !ref.trim()) { errRef.classList.remove('hidden'); document.getElementById('pay-ref').focus(); return; }
+  errRef.classList.add('hidden');
+  if (!document.getElementById('pay-err').classList.contains('hidden')) { alert('Jumlah bayar tidak boleh melebihi saldo faktur!'); return; }
+  alert('Pembayaran berhasil dicatat!\nKwitansi: KWT-2026-0087\nJumlah: ' + formatRp(jumlah) + '\nMetode: ' + metode.toUpperCase());
+}
+
+// ===== CREDIT APPROVAL =====
+function approveCredit(btn, status) {
+  const row = btn.closest('tr');
+  const statusCell = row.cells[6];
+  const actionCell = row.cells[7];
+  statusCell.innerHTML = status === 'Disetujui'
+    ? '<span class="badge badge-success">Disetujui</span>'
+    : '<span class="badge badge-danger">Ditolak</span>';
+  actionCell.innerHTML = '<span class="text-muted text-xs">Selesai diproses</span>';
+  alert('Keputusan kredit: ' + status + ' berhasil disimpan.');
+}
+
+// ===== CHARTS =====
+function buildBarChart(containerId, data, colors) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const maxVal = Math.max(...data.map(d => d.val));
+  container.innerHTML = '';
+  data.forEach((d, i) => {
+    const pct = Math.round((d.val / maxVal) * 100);
+    const wrap = document.createElement('div');
+    wrap.className = 'bar-wrap';
+    wrap.innerHTML = '<div class="bar-val">' + d.valLabel + '</div><div class="bar" style="height:' + pct + '%;background:' + colors[i % colors.length] + '"></div><div class="bar-label">' + d.label + '</div>';
+    container.appendChild(wrap);
+  });
+}
+function updateCharts() {
+  buildBarChart('chart-produk', [
+    {label:'Kursi Dir. A', val:120, valLabel:'120 unit'},
+    {label:'Meja L-Shape', val:88, valLabel:'88 unit'},
+    {label:'Meja Rapat', val:45, valLabel:'45 unit'},
+    {label:'Kursi Deluxe', val:60, valLabel:'60 unit'},
+    {label:'Lemari Arsip', val:72, valLabel:'72 unit'},
+  ], ['#2356A8','#185FA5','#0C447C','#378ADD','#85B7EB']);
+  buildBarChart('chart-wilayah', [
+    {label:'Jakarta', val:312500000, valLabel:'312,5 Jt'},
+    {label:'Surabaya', val:264800000, valLabel:'264,8 Jt'},
+    {label:'Bandung', val:180000000, valLabel:'180,0 Jt'},
+    {label:'Semarang', val:142500000, valLabel:'142,5 Jt'},
+    {label:'Lainnya', val:345200000, valLabel:'345,2 Jt'},
+  ], ['#1A3A6B','#2356A8','#185FA5','#378ADD','#85B7EB']);
+}
+
+// ===== UTILS =====
+function formatRp(val) { return 'Rp ' + Math.round(val).toLocaleString('id-ID'); }
+function parseRp(str) { return parseInt((str || '').replace(/[^0-9]/g, '')) || 0; }
+</script>
+</body>
+</html>
